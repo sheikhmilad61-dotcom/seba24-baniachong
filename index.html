@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>সেবা ২৪ বানিয়াচং | দ্রুত হোম ডেলিভারি সার্ভিস</title>
+  <title>সেবা 24 বানিয়াচং | কেক ও ফুড ডেলিভারি</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
+      --primary: #be185d;
+      --primary-dark: #9d174d;
+      --food-color: #c2410c;
       --accent: #f59e0b;
       --whatsapp: #25D366;
-      --bg-light: #f8fafc;
+      --bg-light: #fff1f2;
+      --card-bg: #ffffff;
       --text-dark: #1e293b;
       --text-muted: #64748b;
-      --white: #ffffff;
-      --radius: 12px;
-      --shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      --radius: 14px;
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
     }
 
     * {
@@ -36,24 +37,26 @@
     }
 
     header {
-      background: var(--white);
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
       position: sticky;
       top: 0;
       z-index: 100;
     }
 
     .nav-container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: auto;
       padding: 14px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .logo {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--primary);
       text-decoration: none;
@@ -65,13 +68,13 @@
 
     .call-btn {
       background: var(--primary);
-      color: var(--white);
+      color: #ffffff;
       padding: 8px 16px;
       border-radius: 50px;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: 0.3s;
+      transition: 0.25s;
     }
 
     .call-btn:hover {
@@ -79,23 +82,23 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, #0d9488 100%);
-      color: var(--white);
+      background: linear-gradient(135deg, #be185d 0%, #db2777 55%, #ea580c 100%);
+      color: #ffffff;
       text-align: center;
-      padding: 60px 20px;
+      padding: 55px 20px;
     }
 
     .hero h1 {
-      font-size: 2.2rem;
-      margin-bottom: 12px;
+      font-size: 2.15rem;
+      margin-bottom: 10px;
       line-height: 1.3;
     }
 
     .hero p {
-      max-width: 650px;
-      margin: 0 auto 25px;
-      font-size: 1.1rem;
-      opacity: 0.95;
+      max-width: 680px;
+      margin: 0 auto 24px;
+      font-size: 1.08rem;
+      opacity: 0.96;
     }
 
     .hero-buttons {
@@ -105,136 +108,177 @@
       flex-wrap: wrap;
     }
 
-    .btn-primary {
+    .btn-order {
       background: var(--accent);
       color: #111827;
-      padding: 12px 26px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1.05rem;
-      transition: 0.2s;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      background: #fbbf24;
-    }
-
-    .btn-wa {
-      background: var(--whatsapp);
-      color: var(--white);
       padding: 12px 24px;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 1.05rem;
-      transition: 0.2s;
+      font-size: 1.02rem;
     }
 
-    .btn-wa:hover {
-      opacity: 0.92;
-      transform: translateY(-2px);
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.02rem;
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: auto;
-      padding: 50px 20px;
+      padding: 45px 20px;
     }
 
-    .section-title {
-      text-align: center;
-      margin-bottom: 35px;
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #fbcfe8;
     }
 
-    .section-title h2 {
-      font-size: 1.8rem;
-      color: var(--text-dark);
+    .cat-header.food-header {
+      border-bottom-color: #fed7aa;
     }
 
-    .section-title p {
-      color: var(--text-muted);
+    .cat-header h2 {
+      font-size: 1.65rem;
+      color: var(--primary);
+    }
+
+    .cat-header.food-header h2 {
+      color: var(--food-color);
+    }
+
+    .cat-badge {
+      background: #fce7f3;
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .cat-header.food-header .cat-badge {
+      background: #ffedd5;
+      color: var(--food-color);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
     }
 
     .card {
-      background: var(--white);
-      padding: 24px;
+      background: var(--card-bg);
+      padding: 20px;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      text-align: center;
-      transition: 0.3s;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #f1f5f9;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: 0.25s;
     }
 
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--primary);
     }
 
-    .card-icon {
-      font-size: 2.5rem;
-      margin-bottom: 12px;
+    .card.food-card:hover {
+      border-color: var(--food-color);
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      background: #fdf2f8;
+      color: var(--primary);
+      width: fit-content;
+    }
+
+    .card.food-card .card-tag {
+      background: #fff7ed;
+      color: var(--food-color);
     }
 
     .card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 8px;
-      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: #0f172a;
     }
 
     .card p {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .card-btn {
-      background: #f0fdfa;
-      color: var(--primary);
-      border: 1px solid var(--primary);
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-weight: 600;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
-      text-decoration: none;
-      display: inline-block;
+      width: 100%;
     }
 
     .card-btn:hover {
-      background: var(--primary);
-      color: var(--white);
+      background: var(--primary-dark);
     }
 
-    .order-section {
-      background: var(--white);
+    .card.food-card .card-btn {
+      background: var(--food-color);
+    }
+
+    .card.food-card .card-btn:hover {
+      background: #9a3412;
+    }
+
+    .order-box {
+      background: #ffffff;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 35px;
-      max-width: 650px;
-      margin: 20px auto 0;
+      padding: 32px;
+      max-width: 700px;
+      margin: 0 auto;
       border: 1px solid #e2e8f0;
     }
 
+    .order-title {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .order-title h2 {
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .form-group label {
       display: block;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 6px;
       color: var(--text-dark);
     }
@@ -243,12 +287,11 @@
     .form-group select,
     .form-group textarea {
       width: 100%;
-      padding: 12px;
+      padding: 11px 13px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-size: 1rem;
       outline: none;
-      transition: 0.2s;
     }
 
     .form-group input:focus,
@@ -260,7 +303,7 @@
     .submit-wa-btn {
       width: 100%;
       background: var(--whatsapp);
-      color: var(--white);
+      color: #ffffff;
       border: none;
       padding: 14px;
       font-size: 1.1rem;
@@ -271,7 +314,7 @@
     }
 
     .submit-wa-btn:hover {
-      background: #20bd5a;
+      background: #1ebe5d;
     }
 
     footer {
@@ -279,7 +322,7 @@
       color: #cbd5e1;
       text-align: center;
       padding: 30px 20px;
-      margin-top: 50px;
+      margin-top: 40px;
     }
 
     footer p {
@@ -292,21 +335,18 @@
       bottom: 20px;
       right: 20px;
       background: var(--whatsapp);
-      color: white;
+      color: #ffffff;
       padding: 12px 18px;
       border-radius: 50px;
       font-weight: 700;
       text-decoration: none;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
       z-index: 999;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     @media (max-width: 600px) {
-      .hero h1 { font-size: 1.75rem; }
-      .order-section { padding: 22px; }
+      .hero h1 { font-size: 1.7rem; }
+      .order-box { padding: 20px; }
     }
   </style>
 </head>
@@ -314,167 +354,230 @@
 
   <header>
     <div class="nav-container">
-      <a href="#" class="logo">সেবা <span>২৪</span></a>
-      <a href="tel:+8801723088459" class="call-btn">📞 কল করুন: 01723-088459</a>
+      <a href="#" class="logo">সেবা <span>24 বানিয়াচং</span></a>
+      <a href="tel:+8801723088459" class="call-btn">📞 কল: 01723-088459</a>
     </div>
   </header>
 
   <section class="hero">
-    <h1>বানিয়াচংয়ে আপনার প্রয়োজনীয় সবকিছু পৌঁছে যাবে ঘরের দরজায়!</h1>
-    <p>রেস্টুরেন্টের খাবার, হোমমেইড কেক, জরুরি ওষুধ, মুদি বাজার কিংবা পার্সেল—অর্ডার করুন ঘরে বসেই।</p>
+    <h1>সেবা 24 বানিয়াচং — কেক ও ফুড ডেলিভারি</h1>
+    <p>আপনার পছন্দের কেক পেজ বা ফুড পেজ সিলেক্ট করুন অথবা পেজের নাম লিখে সরাসরি WhatsApp-এ অর্ডার দিন।</p>
     <div class="hero-buttons">
-      <a href="#order-form" class="btn-primary">🛒 এখনই অর্ডার করুন</a>
-      <a href="https://wa.me/8801723088459?text=আসসালামু%20আলাইকুম,%20আমি%20সেবা%20২৪%20থেকে%20অর্ডার%20করতে%20চাই।" target="_blank" class="btn-wa">💬 সরাসরি WhatsApp মেসেজ</a>
+      <a href="#cake-section" class="btn-order">🎂 কেক ক্যাটাগরি</a>
+      <a href="#food-section" class="btn-order">🍔 ফুড ক্যাটাগরি</a>
+      <a href="#order-form" class="btn-wa">🛒 অর্ডার ফর্ম</a>
     </div>
   </section>
 
-  <section class="container">
-    <div class="section-title">
-      <h2>আমাদের সার্ভিস ক্যাটাগরি</h2>
-      <p>যেকোনো ক্যাটাগরি সিলেক্ট করে সরাসরি অর্ডার ফর্মে চলে যান</p>
+  <!-- আলাদা ক্যাটাগরি ১: কেক -->
+  <section class="container" id="cake-section">
+    <div class="cat-header">
+      <h2>🎂 কেক ক্যাটাগরি</h2>
+      <span class="cat-badge">আলাদা কেক সেকশন</span>
     </div>
 
     <div class="grid">
       <div class="card">
         <div>
-          <div class="card-icon">🍔</div>
-          <h3>ফুড ও রেস্টুরেন্ট</h3>
-          <p>বিরিয়ানি, ফাস্ট ফুড, চাইনিজ ও স্থানীয় সেরা রেস্টুরেন্টের গরম খাবার।</p>
+          <span class="card-tag">কেক পেজ</span>
+          <h3>বানিয়াচং এর কেক</h3>
+          <p>কাস্টম ডিজাইন ও ফ্রেশ হোমমেইড কেক অর্ডার করুন।</p>
         </div>
-        <button class="card-btn" onclick="selectCategory('ফুড ও রেস্টুরেন্ট')">অর্ডার করুন</button>
+        <button class="card-btn" onclick="quickSelect('কেক', 'বানিয়াচং এর কেক')">এই পেজ থেকে অর্ডার</button>
       </div>
 
       <div class="card">
         <div>
-          <div class="card-icon">🎂</div>
-          <h3>কেক ও বেকারি</h3>
-          <p>জন্মদিন বা যেকোনো অনুষ্ঠানের কাস্টম হোমমেইড কেক ও মিষ্টি।</p>
+          <span class="card-tag">কেক পেজ</span>
+          <h3>বানিয়াচং কেক কর্নার</h3>
+          <p>জন্মদিন ও বিশেষ অনুষ্ঠানের সুস্বাদু কেক।</p>
         </div>
-        <button class="card-btn" onclick="selectCategory('কেক ও বেকারি')">অর্ডার করুন</button>
+        <button class="card-btn" onclick="quickSelect('কেক', 'বানিয়াচং কেক কর্নার')">এই পেজ থেকে অর্ডার</button>
       </div>
 
       <div class="card">
         <div>
-          <div class="card-icon">💊</div>
-          <h3>জরুরি ওষুধ</h3>
-          <p>প্রেসক্রিপশন বা ওষুধের নাম পাঠালেই ফার্মেসি থেকে দ্রুত ডেলিভারি।</p>
+          <span class="card-tag">কেক পেজ</span>
+          <h3>উর্মিস</h3>
+          <p>উর্মিস-এর কেক ও ডেজার্ট কালেকশন।</p>
         </div>
-        <button class="card-btn" onclick="selectCategory('জরুরি ওষুধ')">অর্ডার করুন</button>
+        <button class="card-btn" onclick="quickSelect('কেক', 'উর্মিস')">এই পেজ থেকে অর্ডার</button>
       </div>
 
       <div class="card">
         <div>
-          <div class="card-icon">🛒</div>
-          <h3>মুদি ও কাঁচাবাজার</h3>
-          <p>চাল, ডাল, তেল, মাছ-মাংস ও নিত্যপ্রয়োজনীয় বাজারের সম্পূর্ণ লিস্ট।</p>
+          <span class="card-tag">কেক পেজ</span>
+          <h3>কেক আওয়ার্স</h3>
+          <p>ফ্লেভারফুল ও ফ্রেশ কেক ডেলিভারি।</p>
         </div>
-        <button class="card-btn" onclick="selectCategory('মুদি ও কাঁচাবাজার')">অর্ডার করুন</button>
+        <button class="card-btn" onclick="quickSelect('কেক', 'কেক আওয়ার্স')">এই পেজ থেকে অর্ডার</button>
       </div>
 
       <div class="card">
         <div>
-          <div class="card-icon">📦</div>
-          <h3>পার্সেল ও পিক-ড্রপ</h3>
-          <p>বানিয়াচংয়ের এক প্রান্ত থেকে অন্য প্রান্তে জরুরি ডকুমেন্ট বা পণ্য পাঠানো।</p>
+          <span class="card-tag">কেক পেজ</span>
+          <h3>কেক হেভেন</h3>
+          <p>প্রিমিয়াম হোমমেইড কেক অর্ডার করুন।</p>
         </div>
-        <button class="card-btn" onclick="selectCategory('পার্সেল ও পিক-ড্রপ')">অর্ডার করুন</button>
+        <button class="card-btn" onclick="quickSelect('কেক', 'কেক হেভেন')">এই পেজ থেকে অর্ডার</button>
       </div>
 
       <div class="card">
         <div>
-          <div class="card-icon">🛍️</div>
-          <h3>অনলাইন সেলার পণ্য</h3>
-          <p>হোমমেইড ফুড, অর্গানিক মেহেদি, কসমেটিক্স ও গিফট আইটেম।</p>
+          <span class="card-tag">কেক পেজ</span>
+          <h3>কেক বাইট বানিয়াচং</h3>
+          <p>বানিয়াচংয়ের কেক বাইট থেকে পছন্দের কেক নিন।</p>
         </div>
-        <button class="card-btn" onclick="selectCategory('অনলাইন সেলার পণ্য')">অর্ডার করুন</button>
+        <button class="card-btn" onclick="quickSelect('কেক', 'কেক বাইট বানিয়াচং')">এই পেজ থেকে অর্ডার</button>
       </div>
     </div>
   </section>
 
-  <section class="container" id="order-form">
-    <div class="section-title">
-      <h2>দ্রুত অর্ডার ফর্ম</h2>
-      <p>নিচের তথ্যগুলো পূরণ করে সাবমিট করলে সরাসরি আমাদের WhatsApp-এ অর্ডার চলে যাবে</p>
+  <!-- আলাদা ক্যাটাগরি ২: ফুড -->
+  <section class="container" id="food-section">
+    <div class="cat-header food-header">
+      <h2>🍔 ফুড ক্যাটাগরি</h2>
+      <span class="cat-badge">আলাদা ফুড সেকশন</span>
     </div>
 
-    <div class="order-section">
-      <form onsubmit="sendToWhatsApp(event)">
-        <div class="form-group">
-          <label for="name">আপনার নাম *</label>
-          <input type="text" id="name" placeholder="আপনার পূর্ণ নাম লিখুন" required />
+    <div class="grid">
+      <div class="card food-card">
+        <div>
+          <span class="card-tag">ফুড পেজ</span>
+          <h3>ফুড বানিয়াচং</h3>
+          <p>বানিয়াচংয়ের খাবার ও ফুড আইটেম ডেলিভারি।</p>
         </div>
+        <button class="card-btn" onclick="quickSelect('ফুড', 'ফুড বানিয়াচং')">এই পেজ থেকে অর্ডার</button>
+      </div>
 
-        <div class="form-group">
-          <label for="phone">মোবাইল নম্বর *</label>
-          <input type="tel" id="phone" placeholder="যেমন: 017XXXXXXXX" required />
+      <div class="card food-card">
+        <div>
+          <span class="card-tag">ফুড পেজ</span>
+          <h3>ফুড অনলাইন</h3>
+          <p>অনলাইন ফুড পেজের খাবার অর্ডার করুন।</p>
         </div>
+        <button class="card-btn" onclick="quickSelect('ফুড', 'ফুড অনলাইন')">এই পেজ থেকে অর্ডার</button>
+      </div>
+    </div>
+  </section>
 
+  <!-- অর্ডার ফর্ম: সিলেক্ট + নিজের মতো পেজের নাম লেখার অপশন -->
+  <section class="container" id="order-form">
+    <div class="order-box">
+      <div class="order-title">
+        <h2>অর্ডার ফর্ম — সেবা 24 বানিয়াচং</h2>
+        <p>ক্যাটাগরি ও পেজ সিলেক্ট করুন অথবা নিচে নিজের মতো পেজের নাম লিখে অর্ডার দিন</p>
+      </div>
+
+      <form onsubmit="sendOrder(event)">
         <div class="form-group">
-          <label for="category">সার্ভিস ক্যাটাগরি *</label>
+          <label for="category">ক্যাটাগরি সিলেক্ট করুন *</label>
           <select id="category" required>
-            <option value="ফুড ও রেস্টুরেন্ট">ফুড ও রেস্টুরেন্ট</option>
-            <option value="কেক ও বেকারি">কেক ও বেকারি</option>
-            <option value="জরুরি ওষুধ">জরুরি ওষুধ</option>
-            <option value="মুদি ও কাঁচাবাজার">মুদি ও কাঁচাবাজার</option>
-            <option value="পার্সেল ও পিক-ড্রপ">পার্সেল ও পিক-ড্রপ</option>
-            <option value="অনলাইন সেলার পণ্য">অনলাইন সেলার পণ্য</option>
+            <option value="কেক">কেক</option>
+            <option value="ফুড">ফুড</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="details">কী কী অর্ডার করতে চান? (বিস্তারিত লিখুন) *</label>
-          <textarea id="details" rows="3" placeholder="যেমন: ১টি চিকেন বিরিয়ানি (নবাব ডাইন থেকে) অথবা বাজারের লিস্ট..." required></textarea>
+          <label for="pageSelect">পেজের নাম সিলেক্ট করুন</label>
+          <select id="pageSelect" onchange="syncCustomPage()">
+            <option value="">-- লিস্ট থেকে পেজ সিলেক্ট করুন (অথবা নিচে লিখুন) --</option>
+            <optgroup label="কেক পেজ">
+              <option value="বানিয়াচং এর কেক">বানিয়াচং এর কেক</option>
+              <option value="বানিয়াচং কেক কর্নার">বানিয়াচং কেক কর্নার</option>
+              <option value="উর্মিস">উর্মিস</option>
+              <option value="কেক আওয়ার্স">কেক আওয়ার্স</option>
+              <option value="কেক হেভেন">কেক হেভেন</option>
+              <option value="কেক বাইট বানিয়াচং">কেক বাইট বানিয়াচং</option>
+            </optgroup>
+            <optgroup label="ফুড পেজ">
+              <option value="ফুড বানিয়াচং">ফুড বানিয়াচং</option>
+              <option value="ফুড অনলাইন">ফুড অনলাইন</option>
+            </optgroup>
+            <option value="অন্য পেজ (নিচে লিখুন)">অন্য পেজ (নিচে লিখুন)</option>
+          </select>
         </div>
 
         <div class="form-group">
-          <label for="address">ডেলিভারির ঠিকানা *</label>
-          <input type="text" id="address" placeholder="গ্রাম/পাড়া, বাড়ির নাম বা ল্যান্ডমার্ক" required />
+          <label for="customPage">যে পেজ থেকে অর্ডার দিবেন তার নাম লিখুন *</label>
+          <input type="text" id="customPage" placeholder="যেমন: বানিয়াচং এর কেক / কেক হেভেন / ফুড অনলাইন..." required />
         </div>
 
-        <button type="submit" class="submit-wa-btn">✅ WhatsApp-এ অর্ডার কনফার্ম করুন</button>
+        <div class="form-group">
+          <label for="customerName">আপনার নাম *</label>
+          <input type="text" id="customerName" placeholder="আপনার নাম লিখুন" required />
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone">মোবাইল নম্বর *</label>
+          <input type="tel" id="customerPhone" placeholder="017XXXXXXXX" required />
+        </div>
+
+        <div class="form-group">
+          <label for="orderDetails">কেক বা ফুডের বিবরণ (পাউন্ড / ফ্লেভার / আইটেম) *</label>
+          <textarea id="orderDetails" rows="3" placeholder="যেমন: ১ পাউন্ড চকলেট কেক অথবা খাবারের আইটেম লিখুন..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="deliveryAddress">ডেলিভারির ঠিকানা *</label>
+          <input type="text" id="deliveryAddress" placeholder="বানিয়াচংয়ের ঠিকানা লিখুন" required />
+        </div>
+
+        <button type="submit" class="submit-wa-btn">✅ WhatsApp-এ অর্ডার পাঠান</button>
       </form>
     </div>
   </section>
 
   <footer>
-    <p><strong>সেবা ২৪ বানিয়াচং</strong> — দ্রুত ও বিশ্বস্ত হোম ডেলিভারি সার্ভিস</p>
+    <p><strong>সেবা 24 বানিয়াচং</strong></p>
     <p>ঠিকানা: ৫/৬ নং বাজার রোড, গুড নেট ওয়াই-ফাই অফিস সংলগ্ন, বানিয়াচং, হবিগঞ্জ</p>
-    <p>হেল্পলাইন / WhatsApp: +8801723-088459</p>
-    <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 10px;">© 2026 Seba 24 Baniachong. All Rights Reserved.</p>
+    <p>WhatsApp / কল: +8801723-088459</p>
+    <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 8px;">© 2026 Seba 24 Baniachong</p>
   </footer>
 
-  <a href="https://wa.me/8801723088459" target="_blank" class="floating-wa">
-    💬 WhatsApp
-  </a>
+  <a href="https://wa.me/8801723088459" target="_blank" class="floating-wa">💬 WhatsApp</a>
 
   <script>
     const WHATSAPP_NUMBER = "8801723088459";
 
-    function selectCategory(categoryName) {
-      const selectBox = document.getElementById("category");
-      selectBox.value = categoryName;
+    function syncCustomPage() {
+      const selected = document.getElementById("pageSelect").value;
+      const customInput = document.getElementById("customPage");
+      if (selected && selected !== "অন্য পেজ (নিচে লিখুন)") {
+        customInput.value = selected;
+      } else if (selected === "অন্য পেজ (নিচে লিখুন)") {
+        customInput.value = "";
+        customInput.focus();
+      }
+    }
+
+    function quickSelect(category, pageName) {
+      document.getElementById("category").value = category;
+      document.getElementById("pageSelect").value = pageName;
+      document.getElementById("customPage").value = pageName;
       document.getElementById("order-form").scrollIntoView({ behavior: "smooth" });
     }
 
-    function sendToWhatsApp(event) {
-      event.preventDefault();
+    function sendOrder(e) {
+      e.preventDefault();
 
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
       const category = document.getElementById("category").value;
-      const details = document.getElementById("details").value.trim();
-      const address = document.getElementById("address").value.trim();
+      const pageName = document.getElementById("customPage").value.trim();
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const details = document.getElementById("orderDetails").value.trim();
+      const address = document.getElementById("deliveryAddress").value.trim();
 
-      const message = `*নতুন অর্ডার - সেবা ২৪*%0A` +
-                      `------------------------%0A` +
-                      `👤 *নাম:* ${encodeURIComponent(name)}%0A` +
-                      `📞 *মোবাইল:* ${encodeURIComponent(phone)}%0A` +
-                      `📂 *ক্যাটাগরি:* ${encodeURIComponent(category)}%0A` +
-                      `📝 *অর্ডার বিবরণ:* ${encodeURIComponent(details)}%0A` +
-                      `📍 *ঠিকানা:* ${encodeURIComponent(address)}`;
+      const text = `*নতুন অর্ডার - সেবা 24 বানিয়াচং*%0A` +
+                   `----------------------%0A` +
+                   `📂 *ক্যাটাগরি:* ${encodeURIComponent(category)}%0A` +
+                   `🏪 *পেজের নাম:* ${encodeURIComponent(pageName)}%0A` +
+                   `👤 *নাম:* ${encodeURIComponent(name)}%0A` +
+                   `📞 *মোবাইল:* ${encodeURIComponent(phone)}%0A` +
+                   `📝 *অর্ডার:* ${encodeURIComponent(details)}%0A` +
+                   `📍 *ঠিকানা:* ${encodeURIComponent(address)}`;
 
-      const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-      window.open(whatsappURL, "_blank");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
     }
   </script>
 
